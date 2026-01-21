@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Таймер</title>
+</head>
+<body>
+    <h1>Таймер</h1>
+    <div id="timer">Загрузка...</div>
+
+    <script>
+        const expiresAt = {{ expiresAt }};
+
+        function updateTimer() {
+            const now = Date.now();
+            const diff = expiresAt - now;
+
+            if (diff <= 0) {
+                document.getElementById('timer').textContent = 'Время вышло!';
+                clearInterval(interval);
+                return;
+            }
+
+            const seconds = Math.floor((diff / 1000) % 60);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const hours = Math.floor((diff / 1000 / 60 / 60));
+
+            document.getElementById('timer').textContent =
+                `${hours.toString().padStart(2, '0')}:` +
+                `${minutes.toString().padStart(2, '0')}:` +
+                `${seconds.toString().padStart(2, '0')}`;
+        }
+
+        updateTimer();
+        const interval = setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
